@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>User Analysis - ApuniAwaaz</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+
+<style>
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(rgba(10,30,30,0.65), rgba(10,30,30,0.65)),
+    url("https://img.freepik.com/premium-vector/mountain-forest-scenery-landscape-background_281368-415.jpg") no-repeat center center/cover;
+  color: #f1f5f9;
+}
+.card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+.card:hover { transform: translateY(-4px); }
+select, input { background: #1c3849; color: white; border: 1px solid #555; border-radius: 0.375rem; padding: 0.5rem; }
+</style>
+</head>
+
+<body class="p-6">
+
+<h1 class="text-4xl font-extrabold text-center my-8">District-wise Complaint Analysis</h1>
+
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-bold text-green-400 mb-2">Positive</h3>
+    <p class="text-3xl font-extrabold text-white" id="positiveCount">0</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-bold text-yellow-300 mb-2">Neutral</h3>
+    <p class="text-3xl font-extrabold text-white" id="neutralCount">0</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-bold text-red-400 mb-2">Negative</h3>
+    <p class="text-3xl font-extrabold text-white" id="negativeCount">0</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-bold text-cyan-300 mb-2">Other Districts</h3>
+    <p class="text-3xl font-extrabold text-white" id="otherDistrictCount">0</p>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10">
+
+  <!-- Pie Chart -->
+  <div class="card p-8 flex flex-col items-center justify-center">
+    <h2 class="text-2xl font-bold mb-4 text-center">Sentiment Distribution</h2>
+    <canvas id="sentimentChart" class="w-[300px] h-[300px]"></canvas>
+  </div>
+
+  <!-- Bar Chart -->
+  <div class="card p-8 overflow-x-auto">
+    <h2 class="text-2xl font-bold mb-4 text-center">District-wise Complaints</h2>
+    <div class="min-w-[800px]">
+      <canvas id="districtChart" class="h-[400px]"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Table for All District Complaints -->
+<div class="card p-6">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">All District Complaints</h2>
+    <div class="flex gap-3 items-center">
+      <label class="font-semibold text-gray-200">Filter:</label>
+      <select id="districtFilter">
+        <option value="all">All</option>
+        <option value="positive">Positive</option>
+        <option value="neutral">Neutral</option>
+        <option value="negative">Negative</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-gray-500 text-left text-gray-200" id="allDistrictTable">
+      <thead class="bg-[#2d6163] text-white">
+        <tr>
+          <th class="p-3">User</th>
+          <th class="p-3">Feedback</th>
+          <th class="p-3">District</th>
+          <th class="p-3">Sentiment</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const myDistrict = "Dehradun";
+const feedbacks = [
+  { user:"Amit", feedback:"Water issue", district:"Nainital", sentiment:"negative" },
+  { user:"Ravi", feedback:"Road broken", district:"Dehradun", sentiment:"negative" },
+  { user:"Sunita", feedback:"Garbage collection", district:"Haridwar", sentiment:"neutral" },
+  { user:"Meena", feedback:"Quick response", district:"Dehradun", sentiment:"positive" },
+  { user:"Rohit", feedback:"Power outage", district:"Chamoli", sentiment:"negative" },
+  { user:"Anita", feedback:"Street light not working", district:"Almora", sentiment:"neutral" },
+  { user:"Karan", feedback:"Water cleaned quickly", district:"Nainital", sentiment:"positive" }
+];
+
+// Counters
+let pos=0, neu=0, neg=0, other=0;
+const tableBody = document.querySelector("#allDistrictTable tbody");
+
+feedbacks.forEach(f => {
+  if(f.sentiment==="positive") pos++;
+  else if(f.sentiment==="neutral") neu++;
+  else neg++;
+
+  if(f.district!==myDistrict) other++;
+
+  const row = document.createElement("tr");
+  row.dataset.sentiment = f.sentiment;
+  row.innerHTML = `<td class="p-2">${f.user}</td>
+                   <td class="p-2">${f.feedback}</td>
+                   <td class="p-2">${f.district}</td>
+                   <td class="p-2 capitalize">${f.sentiment}</td>`;
+  tableBody.appendChild(row);
+});
+
+document.getElementById("positiveCount").textContent = pos;
+document.getElementById("neutralCount").textContent = neu;
+document.getElementById("negativeCount").textContent = neg;
+document.getElementById("otherDistrictCount").textContent = other;
+
+// Pie chart
+new Chart(document.getElementById("sentimentChart"), {
+  type: "doughnut",
+  data: {
+    labels:["Positive","Neutral","Negative"],
+    datasets:[{ data:[pos,neu,neg], backgroundColor:["rgba(34,197,94,0.8)","rgba(245,158,11,0.8)","rgba(239,68,68,0.8)"], hoverOffset:20 }]
+  },
+  options: { cutout:'40%', plugins:{ legend:{ position:'bottom', labels:{ color:"#f1f5f9", font:{ size:14, weight:"bold" }}}}}
+});
+
+// Bar chart
+const districts = [...new Set(feedbacks.map(f=>f.district))];
+const districtCounts = districts.map(d=>feedbacks.filter(f=>f.district===d).length);
+
+new Chart(document.getElementById("districtChart"), {
+  type:'bar',
+  data:{
+    labels: districts,
+    datasets:[{ label:'Complaints', data: districtCounts, backgroundColor:'rgba(67, 206, 162, 0.8)', borderRadius:6 }]
+  },
+  options:{ responsive:true, plugins:{ legend:{ display:false }}, scales:{ x:{ ticks:{ color:"#f1f5f9" }, grid:{ color:"rgba(255,255,255,0.05)" }}, y:{ ticks:{ color:"#f1f5f9" }, grid:{ color:"rgba(255,255,255,0.05)" }}}}
+});
+
+// Filter table
+document.getElementById("districtFilter").addEventListener("change", e=>{
+  const val = e.target.value;
+  document.querySelectorAll("#allDistrictTable tbody tr").forEach(row=>{
+    row.style.display = (val==='all' || row.dataset.sentiment===val) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>

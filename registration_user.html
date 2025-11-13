@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApuniAwaaz e-Services – Citizen Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+
+  <style>
+    body { font-family: "Inter", sans-serif; margin: 0; background: #f6f9fa; overflow-x: hidden; }
+    #main-container { background: url("https://img.freepik.com/premium-vector/mountain-forest-scenery-landscape-background_281368-415.jpg") no-repeat center center / cover; min-height: 100vh; display: flex; flex-direction: column; }
+    #register-overlay { background: rgba(255, 255, 255, 0.65); flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; backdrop-filter: blur(5px); }
+    .register-card { background: rgba(255, 255, 255, 0.95); border-radius: 20px; border: 1px solid rgba(163, 219, 216, 0.8); box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15); width: 90%; max-width: 900px; padding: 3rem 4rem; transition: box-shadow 0.3s ease; }
+    .register-card:hover { box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25); }
+    header { background: linear-gradient(to right, #153d3b, #1f605b); border-bottom: 3px solid rgba(0, 255, 204, 0.2); box-shadow: 0 0 15px rgba(0, 255, 204, 0.15); }
+    nav { background: #23625f; color: white; box-shadow: 0 0 10px rgba(0, 255, 204, 0.15); }
+    .input-box { background: #f7fafc; border: 2px solid #d1e7e2; transition: border 0.3s ease, box-shadow 0.3s ease; padding-right: 3rem; }
+    .input-box:focus { border-color: #1f605b; box-shadow: 0 0 6px rgba(0, 255, 204, 0.15); outline: none; }
+    .submit-btn { background: linear-gradient(to right, #1c5955, #23625f); color: white; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 0 10px rgba(0, 255, 204, 0.12); }
+    .submit-btn:hover { background: linear-gradient(to right, #23625f, #1c5955); box-shadow: 0 0 18px rgba(0, 255, 204, 0.18); transform: translateY(-2px); }
+    footer { background: #153d3b; color: white; padding: 0.8rem; text-align: center; font-size: 0.9rem; letter-spacing: 0.5px; box-shadow: inset 0 0 10px rgba(0, 255, 204, 0.12); }
+    .neon-accent { filter: drop-shadow(0 0 4px rgba(0, 255, 204, 0.18)); }
+    .eye-btn { position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; padding: 0.2rem; display: flex; align-items: center; justify-content: center; color: #1f605b; }
+    .eye-btn svg { width: 1.25rem; height: 1.25rem; opacity: 0.8; }
+    .eye-btn:focus { outline: 2px solid rgba(31,96,91,0.12); border-radius: 6px; }
+    .password-wrapper { position: relative; }
+    .muted { color: #4b5563; font-size: 0.95rem; }
+  </style>
+</head>
+
+<body>
+  <div id="main-container">
+    <!-- HEADER -->
+    <header class="flex justify-between items-center px-6 py-4 text-white">
+      <div class="flex items-center gap-4">
+        <img src="https://thumbs.dreamstime.com/b/ashok-stambh-satyamev-jayete-government-india-symbol-black-colour-emblem-india-306406968.jpg"
+          class="h-[85px] bg-white rounded-full p-2 neon-accent" alt="Ashok Emblem" />
+        <img src="https://www.kindpng.com/picc/m/274-2740049_uttarakhand-logo-png-transparent-png.png"
+          class="h-[85px] neon-accent" alt="Uttarakhand Logo" />
+      </div>
+
+      <div class="text-center flex-grow">
+        <h1 class="text-4xl font-extrabold tracking-wide">e - Services</h1>
+        <p class="text-sm text-gray-200 tracking-widest">Government of Uttarakhand</p>
+      </div>
+
+      <img src="https://rosepng.com/wp-content/uploads/2024/03/s11728_indian_flag_logo_isolated_on_white_background_-styliz_10469a3b-5d11-44d6-945e-c39593865452_2-photoroom-png-photoroom_11zon.png"
+        class="h-[75px] rounded neon-accent" alt="Indian Flag" />
+    </header>
+
+    <!-- NAV -->
+    <nav class="py-2 px-6 shadow-md text-lg font-semibold tracking-wide">
+      ApuniAwaaz
+    </nav>
+
+    <!-- REGISTRATION -->
+    <div id="register-overlay">
+      <div class="register-card">
+        <h2 class="text-4xl font-bold text-[#1c3c3a] text-center mb-6 tracking-wide">Citizen Registration</h2>
+
+        <!-- FIXED FORM -->
+        <form action="{{ url_for('register_user') }}" method="POST" class="space-y-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <label class="block text-lg font-semibold text-[#1c3c3a] mb-2">Full Name</label>
+      <input name="name" type="text" required class="w-full p-3 rounded-lg input-box text-gray-900" placeholder="Enter your full name" />
+    </div>
+
+    <div>
+      <label class="block text-lg font-semibold text-[#1c3c3a] mb-2">Email Address</label>
+      <input name="email" type="email" required class="w-full p-3 rounded-lg input-box text-gray-900" placeholder="Enter your email" />
+    </div>
+
+    <div>
+      <label class="block text-lg font-semibold text-[#1c3c3a] mb-2">Mobile Number</label>
+      <input name="phone" type="tel" pattern="[0-9]{10}" class="w-full p-3 rounded-lg input-box text-gray-900" placeholder="Enter your 10-digit phone number" />
+    </div>
+
+    <div>
+      <label class="block text-lg font-semibold text-[#1c3c3a] mb-2">District</label>
+      <select name="district" class="w-full p-3 rounded-lg input-box text-gray-900">
+        <option value="">Select your district</option>
+        <option>Dehradun</option>
+        <option>Haridwar</option>
+        <option>Tehri Garhwal</option>
+        <option>Udham Singh Nagar</option>
+        <option>Almora</option>
+        <option>Nainital</option>
+        <option>Pauri Garhwal</option>
+        <option>Chamoli</option>
+        <option>Rudraprayag</option>
+        <option>Bageshwar</option>
+        <option>Champawat</option>
+        <option>Pithoragarh</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="password-wrapper">
+      <label class="block text-lg font-semibold text-[#1c3c3a] mb-2">Password</label>
+      <input name="password" type="password" required id="password" class="w-full p-3 rounded-lg input-box text-gray-900" placeholder="Enter your password" />
+    </div>
+
+    <div class="password-wrapper">
+      <label class="block text-lg font-semibold text-[#1c3c3a] mb-2">Confirm Password</label>
+      <input name="confirm_password" type="password" required id="confirm-password" class="w-full p-3 rounded-lg input-box text-gray-900" placeholder="Re-enter your password" />
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <button type="submit" class="w-full py-4 rounded-xl submit-btn text-xl shadow-md">Register</button>
+  </div>
+
+  <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
+    <p class="text-lg text-gray-700">Already have an account?</p>
+    <a href="{{ url_for('login_user') }}" class="py-3 px-6 rounded-xl bg-[#1e4849] hover:bg-[#23625f] text-white font-semibold transition-colors duration-300 shadow-md">Sign In Here</a>
+  </div>
+</form>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>© 2025 ApuniAwaaz | Government of Uttarakhand | Citizen Portal</footer>
+  </div>
+</body>
+</html>

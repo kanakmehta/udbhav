@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>People Rating - ApuniAwaaz Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(rgba(15,40,45,0.85), rgba(15,40,45,0.85)),
+              url("https://img.freepik.com/premium-vector/mountain-forest-scenery-landscape-background_281368-415.jpg") 
+              no-repeat center center/cover;
+  color: #f1f5f9;
+}
+.card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+.card:hover { transform: translateY(-4px); }
+</style>
+</head>
+<body class="p-6">
+
+<!-- Back -->
+<a href="admin_dashboard.html" class="bg-[#1e4849] hover:bg-[#2d6163] text-white px-5 py-2 rounded-lg font-semibold transition">
+  ← Back to Dashboard
+</a>
+
+<h1 class="text-4xl font-extrabold text-center my-8">People Ratings</h1>
+
+<!-- Average Rating -->
+<div class="card text-center mb-10">
+  <h2 class="text-3xl font-bold text-green-400 mb-2">Average Rating</h2>
+  <p class="text-6xl font-extrabold">4.3 <span class="text-yellow-400 text-4xl">★</span></p>
+  <p class="text-gray-200 mt-2">Based on 1,256 citizen reviews</p>
+</div>
+
+<!-- Ratings Distribution Chart -->
+<div class="card mb-10">
+  <h2 class="text-2xl font-bold mb-4 text-center">Ratings Distribution</h2>
+  <canvas id="ratingsChart" class="h-[300px]"></canvas>
+</div>
+
+<!-- Top Positive / Negative Feedbacks -->
+<div class="card mb-10 p-6">
+  <h2 class="text-2xl font-bold mb-4">Top Comments</h2>
+  
+  <div class="flex flex-col md:flex-row gap-6">
+    <!-- Positive Feedback -->
+    <div class="flex-1">
+      <h3 class="text-xl font-semibold text-green-400 mb-2">Positive</h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-left border border-gray-500 text-gray-200">
+          <thead class="bg-[#2d6163] text-white">
+            <tr>
+              <th class="p-3">User</th>
+              <th class="p-3">Comment</th>
+              <th class="p-3">District</th>
+              <th class="p-3">Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-gray-600">
+              <td class="p-3">Anita Verma</td>
+              <td class="p-3">Excellent response from the authorities!</td>
+              <td class="p-3">Nainital</td>
+              <td class="p-3 text-green-400">5★</td>
+            </tr>
+            <tr class="border-t border-gray-600">
+              <td class="p-3">Rohit Sharma</td>
+              <td class="p-3">Quick service on water complaint.</td>
+              <td class="p-3">Haridwar</td>
+              <td class="p-3 text-green-400">5★</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <!-- Negative Feedback -->
+    <div class="flex-1">
+      <h3 class="text-xl font-semibold text-red-400 mb-2">Negative</h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-left border border-gray-500 text-gray-200">
+          <thead class="bg-[#2d6163] text-white">
+            <tr>
+              <th class="p-3">User</th>
+              <th class="p-3">Comment</th>
+              <th class="p-3">District</th>
+              <th class="p-3">Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-gray-600">
+              <td class="p-3">Ravi Kumar</td>
+              <td class="p-3">Complaint resolution took too long.</td>
+              <td class="p-3">Dehradun</td>
+              <td class="p-3 text-red-400">2★</td>
+            </tr>
+            <tr class="border-t border-gray-600">
+              <td class="p-3">Priya Singh</td>
+              <td class="p-3">Water issue unresolved for weeks.</td>
+              <td class="p-3">Pauri</td>
+              <td class="p-3 text-red-400">1★</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="text-center text-gray-300 py-4 text-sm">
+  © 2025 ApuniAwaaz | Admin Dashboard | Government of Uttarakhand
+</footer>
+
+<script>
+const ctx = document.getElementById("ratingsChart").getContext("2d");
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ["5★", "4★", "3★", "2★", "1★"],
+        datasets: [{
+            label: "Number of Ratings",
+            data: [560, 400, 180, 90, 26],
+            backgroundColor: [
+                'rgba(34,197,94,0.8)', // green
+                'rgba(132,204,22,0.8)',
+                'rgba(250,204,21,0.8)',
+                'rgba(239,68,68,0.8)',
+                'rgba(220,38,38,0.8)'
+            ],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        return `${context.dataset.label}: ${context.raw}`;
+                    }
+                }
+            }
+        },
+        scales: {
+            x: { ticks: { color: "#f1f5f9", font: { size: 14 } }, grid: { color: "rgba(255,255,255,0.05)" } },
+            y: { ticks: { color: "#f1f5f9", font: { size: 14 } }, grid: { color: "rgba(255,255,255,0.05)" } }
+        }
+    }
+});
+</script>
+</body>
+</html>

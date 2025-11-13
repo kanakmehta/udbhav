@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApuniAwaaz Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(rgba(15, 40, 45, 0.85), rgba(15, 40, 45, 0.85)),
+        url("https://img.freepik.com/premium-vector/mountain-forest-scenery-landscape-background_281368-415.jpg")
+          no-repeat center center / cover;
+      background-attachment: fixed;
+      color: #f1f5f9;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 1rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .card h3 {
+      color: #ffffff;
+    }
+
+    .card p {
+      color: #d0e2e1;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="glass flex justify-between items-center px-8 py-4 text-white shadow-lg">
+    <div class="flex items-center gap-4">
+      <img src="https://thumbs.dreamstime.com/b/ashok-stambh-satyamev-jayete-government-india-symbol-black-colour-emblem-india-306406968.jpg" class="h-[75px] bg-white rounded-full p-2" />
+      <img src="https://www.kindpng.com/picc/m/274-2740049_uttarakhand-logo-png-transparent-png.png" class="h-[75px]" />
+    </div>
+
+    <div class="text-center flex-grow">
+      <h1 class="text-4xl font-extrabold tracking-wider text-white">e - Services</h1>
+      <p class="text-gray-300 text-sm tracking-wide">Government of Uttarakhand</p>
+    </div>
+
+    <div class="flex flex-col items-end">
+      <img src="https://rosepng.com/wp-content/uploads/2024/03/s11728_indian_flag_logo_isolated_on_white_background_-styliz_10469a3b-5d11-44d6-945e-c39593865452_2-photoroom-png-photoroom_11zon.png" class="h-[65px] rounded-md" />
+      <p class="text-sm text-cyan-100 font-semibold mt-1">Admin Panel</p>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="glass bg-[#1c5955]/80 text-white py-3 px-8 flex justify-between items-center shadow-md">
+    <h2 class="text-2xl font-bold text-white tracking-wide">ApuniAwaaz Admin Dashboard</h2>
+    <button class="bg-red-600 px-4 py-1.5 rounded-lg text-sm font-semibold hover:bg-red-700 transition">
+      Logout
+    </button>
+  </nav>
+
+  <!-- MAIN GRID -->
+  <main class="px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+
+    <!-- Card 1: Analyze Feedback -->
+    <a href="{{ url_for('admin_dashboard_feedback') }}" class="card p-10 flex flex-col items-center text-center hover:bg-[#1e4849]/50 transition-all">
+      <i class="fas fa-chart-pie text-5xl mb-6 text-cyan-200"></i>
+      <h3 class="text-3xl font-bold mb-2">Analyze Feedback</h3>
+      <p>View categorized positive, neutral, and negative feedbacks.</p>
+    </a>
+
+    <!-- Card 2: District Wise Analysis -->
+    <a href="{{ url_for('admin_dashboard_analysis') }}" class="card p-10 flex flex-col items-center text-center hover:bg-[#1e4849]/50 transition-all">
+      <i class="fas fa-map-marked-alt text-5xl mb-6 text-cyan-200"></i>
+      <h3 class="text-3xl font-bold mb-2">District Wise Analysis</h3>
+      <p>Explore complaints and sentiment trends by district.</p>
+    </a>
+
+    <!-- Card 3: People Rating -->
+    <a href="{{ url_for('admin_dashboard_peoplerating') }}" class="card p-10 flex flex-col items-center text-center hover:bg-[#1e4849]/50 transition-all">
+      <i class="fas fa-star text-5xl mb-6 text-cyan-200"></i>
+      <h3 class="text-3xl font-bold mb-2">People Rating</h3>
+      <p>Check overall happiness and satisfaction of citizens.</p>
+    </a>
+
+    <!-- Card 4: Common Complaints -->
+    <a href="{{ url_for('admin_dashboard_commonproblems') }}" class="card p-10 flex flex-col items-center text-center hover:bg-[#1e4849]/50 transition-all">
+      <i class="fas fa-exclamation-triangle text-5xl mb-6 text-cyan-200"></i>
+      <h3 class="text-3xl font-bold mb-2">Common Complaints</h3>
+      <p>Review most frequent and trending complaint categories.</p>
+    </a>
+
+  </main>
+
+  <footer class="glass text-center text-gray-300 py-4 text-sm">
+    © 2025 ApuniAwaaz | Admin Dashboard | Government of Uttarakhand
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+</body>
+</html>

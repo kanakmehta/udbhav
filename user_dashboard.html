@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ApuniAwaaz e-Services Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(rgba(10, 30, 30, 0.65), rgba(10, 30, 30, 0.65)),
+    url("https://img.freepik.com/premium-vector/mountain-forest-scenery-landscape-background_281368-415.jpg")
+      no-repeat center center / cover;
+  background-attachment: fixed;
+  color: #f1f5f9;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.3s ease;
+  color: #f9fafb;
+  text-decoration: none;
+}
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 18px rgba(0, 255, 204, 0.25);
+}
+.card-icon {
+  background: linear-gradient(145deg, #0e3e3c, #23625f);
+  color: white;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.25);
+}
+.neon-accent {
+  filter: drop-shadow(0 0 4px rgba(0, 255, 204, 0.18));
+}
+footer {
+  background: rgba(0, 0, 0, 0.4);
+}
+</style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="glass flex justify-between items-center px-8 py-4 text-white shadow-lg">
+    <div class="flex items-center gap-4">
+      <img src="https://thumbs.dreamstime.com/b/ashok-stambh-satyamev-jayete-government-india-symbol-black-colour-emblem-india-306406968.jpg"
+           class="h-[80px] bg-white rounded-full p-2 neon-accent" alt="Ashok Emblem"/>
+      <img src="https://www.kindpng.com/picc/m/274-2740049_uttarakhand-logo-png-transparent-png.png"
+           class="h-[80px] neon-accent" alt="Uttarakhand Logo"/>
+    </div>
+    <div class="text-center flex-grow">
+      <h1 class="text-4xl font-extrabold tracking-wide">e - Services</h1>
+      <p class="text-sm tracking-widest text-gray-300">Government of Uttarakhand</p>
+    </div>
+    <img src="https://rosepng.com/wp-content/uploads/2024/03/s11728_indian_flag_logo_isolated_on_white_background_-styliz_10469a3b-5d11-44d6-945e-c39593865452_2-photoroom-png-photoroom_11zon.png"
+         class="h-[70px] rounded neon-accent" alt="Indian Flag"/>
+  </header>
+
+  <!-- NAV -->
+  <nav class="glass bg-[#1c5955]/80 text-white py-3 px-8 shadow-md flex justify-between items-center">
+    <h2 class="text-2xl font-bold tracking-wide text-cyan-100">ApuniAwaaz</h2>
+    <div class="flex items-center gap-3">
+      <i class="fa-solid fa-user-circle text-2xl text-cyan-200"></i>
+      <span id="user-name" class="text-lg font-semibold">{{ username }}</span>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD CONTENT -->
+  <main class="flex flex-col items-center justify-center px-4 py-16">
+    <h2 class="text-5xl font-extrabold mb-12 tracking-wide text-cyan-50 drop-shadow-lg">
+      Welcome to Your Dashboard
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl w-full">
+      <!-- Feedback -->
+      <a href="{{ url_for('user_feedback') }}" class="card p-8 rounded-3xl text-center">
+        <div class="card-icon mx-auto mb-5"><i class="fa-solid fa-comments"></i></div>
+        <h3 class="text-2xl font-bold mb-2 text-cyan-50">Feedback</h3>
+        <p class="text-gray-200 text-base">Write your views or register complaints directly.</p>
+      </a>
+
+      <!-- Analysis -->
+      <a href="{{ url_for('user_analysis') }}" class="card p-8 rounded-3xl text-center">
+        <div class="card-icon mx-auto mb-5"><i class="fa-solid fa-chart-line"></i></div>
+        <h3 class="text-2xl font-bold mb-2 text-cyan-50">Analysis</h3>
+        <p class="text-gray-200 text-base">District-wise complaint and sentiment insights.</p>
+      </a>
+
+      <!-- Ratings -->
+      <a href="{{ url_for('user_ratings') }}" class="card p-8 rounded-3xl text-center">
+        <div class="card-icon mx-auto mb-5"><i class="fa-solid fa-star"></i></div>
+        <h3 class="text-2xl font-bold mb-2 text-cyan-50">Ratings</h3>
+        <p class="text-gray-200 text-base">Rate government services and public satisfaction.</p>
+      </a>
+
+      <!-- Top Complaints -->
+      <a href="{{ url_for('user_topcomplaints') }}" class="card p-8 rounded-3xl text-center">
+        <div class="card-icon mx-auto mb-5"><i class="fa-solid fa-fire"></i></div>
+        <h3 class="text-2xl font-bold mb-2 text-cyan-50">Top Complaints</h3>
+        <p class="text-gray-200 text-base">See trending issues across Uttarakhand.</p>
+      </a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="glass text-center text-gray-300 py-4 text-sm tracking-wide">
+    © 2025 ApuniAwaaz | Citizen Feedback & Analysis Portal | Government of Uttarakhand
+  </footer>
+</body>
+</html>

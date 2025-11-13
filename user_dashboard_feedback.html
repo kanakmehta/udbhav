@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>User Dashboard - Feedback</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+
+<style>
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(rgba(15,40,45,0.85), rgba(15,40,45,0.85)),
+    url("https://img.freepik.com/premium-vector/mountain-forest-scenery-landscape-background_281368-415.jpg")
+      no-repeat center center/cover;
+  color: #f1f5f9;
+}
+.card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+.card:hover { transform: translateY(-3px); }
+img.preview { max-width: 150px; max-height: 150px; margin-top: 10px; border-radius: 0.5rem; }
+select { color: white; background-color: rgba(30,50,60,0.9); }
+textarea, input { color: white; background-color: rgba(255,255,255,0.1); }
+</style>
+</head>
+
+<body class="p-6">
+
+<h1 class="text-4xl font-extrabold text-center mb-8">Feedback / Complaint Panel</h1>
+
+<div class="max-w-3xl mx-auto space-y-6">
+
+  <!-- Feedback / Complaint Card -->
+  <div class="card p-6">
+    <h2 class="text-2xl font-bold mb-4">Write your views or register a complaint</h2>
+    <form id="feedbackForm" class="space-y-4" method="POST">
+      
+      <!-- Feedback Textarea -->
+      <div>
+        <label for="feedbackText" class="font-semibold mb-2 block">Your Feedback / Complaint (500 words max):</label>
+        <textarea id="feedbackText" name="feedbackText" rows="6" maxlength="3000" 
+          class="w-full p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400"
+          placeholder="Write your feedback or complaint here..." required></textarea>
+      </div>
+
+      <!-- District Selection -->
+      <div>
+        <label for="district" class="font-semibold mb-2 block">Select your District:</label>
+        <select id="district" name="district" class="w-full p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400" required>
+          <option value="">--Select District--</option>
+          <option>Dehradun</option>
+          <option>Haridwar</option>
+          <option>Nainital</option>
+          <option>Udhamsingh Nagar</option>
+          <option>Pauri</option>
+          <option>Tehri</option>
+          <option>Rudraprayag</option>
+          <option>Chamoli</option>
+          <option>Champawat</option>
+          <option>Almora</option>
+          <option>Bageshwar</option>
+          <option>Pithoragarh</option>
+          <option>Udham Singh Nagar</option>
+        </select>
+      </div>
+
+      <!-- Pin Code -->
+      <div>
+        <label for="pincode" class="font-semibold mb-2 block">Pin Code:</label>
+        <input type="text" id="pincode" name="pincode" placeholder="Enter your region PIN code"
+          class="w-full p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400">
+      </div>
+
+      <!-- Mark Urgent -->
+      <div class="flex items-center gap-3">
+        <input type="checkbox" id="urgent" name="urgent" class="w-4 h-4">
+        <label for="urgent" class="font-semibold">Mark as Urgent</label>
+      </div>
+
+      <!-- Image Upload -->
+      <div>
+        <label for="imageUpload" class="font-semibold mb-2 block">Attach Images (optional, multiple):</label>
+        <input type="file" id="imageUpload" name="imageUpload" accept="image/*" multiple
+          class="w-full p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400">
+        <div id="previewContainer" class="flex flex-wrap gap-2 mt-2"></div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center">
+        <button type="submit" 
+          class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-lg transition">
+          Submit Feedback
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Past Submissions -->
+  <div class="card p-6">
+    <h2 class="text-2xl font-bold mb-4">Past Feedback / Complaint Submissions</h2>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-left text-white border border-gray-400">
+        <thead class="bg-[#2d6163]">
+          <tr>
+            <th class="p-2">Date</th>
+            <th class="p-2">District</th>
+            <th class="p-2">Feedback</th>
+            <th class="p-2">Status</th>
+            <th class="p-2">Urgent</th>
+            <th class="p-2">Images</th>
+          </tr>
+        </thead>
+        <tbody id="pastSubmissions">
+          <tr><td colspan="7" class="p-4 text-center text-gray-300">No submissions yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const imageUpload = document.getElementById("imageUpload");
+const previewContainer = document.getElementById("previewContainer");
+
+// Image preview
+imageUpload.addEventListener("change", function() {
+  previewContainer.innerHTML = '';
+  Array.from(this.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.className = "preview";
+      previewContainer.appendChild(img);
+    }
+    reader.readAsDataURL(file);
+  });
+});
+</script>
+
+</body>
+</html>

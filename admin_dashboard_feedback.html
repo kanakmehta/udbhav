@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Feedback Analysis - ApuniAwaaz Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(rgba(15,40,45,0.85), rgba(15,40,45,0.85)),
+    url("https://img.freepik.com/premium-vector/mountain-forest-scenery-landscape-background_281368-415.jpg")
+      no-repeat center center/cover;
+  color: #f1f5f9;
+}
+.card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+.card:hover {transform: translateY(-4px);}
+</style>
+</head>
+
+<body class="p-6">
+
+<a href="admin_dashboard.html" class="bg-[#1e4849] hover:bg-[#2d6163] text-white px-5 py-2 rounded-lg font-semibold transition">
+  ← Back to Dashboard
+</a>
+
+<h1 class="text-4xl font-extrabold text-center my-8">Feedback Analysis</h1>
+
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-bold text-green-400 mb-2">Positive</h3>
+    <p class="text-3xl font-extrabold text-white">{{ positive }}</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-bold text-yellow-300 mb-2">Neutral</h3>
+    <p class="text-3xl font-extrabold text-white">{{ neutral }}</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-bold text-red-400 mb-2">Negative</h3>
+    <p class="text-3xl font-extrabold text-white">{{ negative }}</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-bold text-cyan-300 mb-2">Resolved</h3>
+    <p class="text-3xl font-extrabold text-white">{{ resolved }}</p>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10">
+  <div class="card p-8 flex flex-col items-center justify-center">
+    <h2 class="text-2xl font-bold mb-4 text-center">Sentiment Distribution</h2>
+    <canvas id="sentimentChart" style="width:300px; height:300px;"></canvas>
+  </div>
+
+  <div class="card p-8 overflow-x-auto">
+    <h2 class="text-2xl font-bold mb-4 text-center">Region-wise Complaints</h2>
+    <div class="min-w-[1400px]">
+      <canvas id="regionChart" style="width:100%; height:400px;"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Pending Complaints Section -->
+<div class="card p-6 mb-6">
+  <div class="flex flex-col sm:flex-row justify-between items-center mb-4 gap-3">
+    <h2 class="text-2xl font-bold">Pending Complaints</h2>
+    <div class="flex gap-3 items-center flex-wrap justify-center">
+      <label class="font-semibold text-gray-200">Sort by:</label>
+      <select class="bg-[#1e4849] text-white px-3 py-1 rounded-md border border-gray-400 pending-sort">
+        <option>Latest</option><option>Oldest</option>
+      </select>
+      <label class="font-semibold text-gray-200 ml-4">Filter:</label>
+      <select class="bg-[#1e4849] text-white px-3 py-1 rounded-md border border-gray-400 pending-filter">
+        <option value="all">All</option>
+        <option value="positive">Positive</option>
+        <option value="neutral">Neutral</option>
+        <option value="negative">Negative</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-gray-500 text-left text-gray-200 pending-table">
+      <thead class="bg-[#2d6163] text-white">
+        <tr>
+          <th class="p-3">User</th>
+          <th class="p-3">Feedback</th>
+          <th class="p-3">Category</th>
+          <th class="p-3">District</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Date</th>
+          <th class="p-3">Mark Resolved</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fb in pending_feedback %}
+        <tr class="border-t border-gray-600" data-category="{{ fb.category }}">
+          <td class="p-3">{{ fb.user }}</td>
+          <td class="p-3">{{ fb.text }}</td>
+          <td class="p-3 {{ 'text-green-400' if fb.category=='positive' else ('text-yellow-300' if fb.category=='neutral' else 'text-red-400') }}">{{ fb.category|capitalize }}</td>
+          <td class="p-3">{{ fb.district }}</td>
+          <td class="p-3 text-yellow-300">Pending</td>
+          <td class="p-3">{{ fb.date }}</td>
+          <td class="p-3">
+            <input type="checkbox" class="resolve-check" data-id="{{ fb.id }}">
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Resolved Complaints Section -->
+<div class="card p-6">
+  <div class="flex flex-col sm:flex-row justify-between items-center mb-4 gap-3">
+    <h2 class="text-2xl font-bold">Resolved Complaints</h2>
+    <div class="flex gap-3 items-center flex-wrap justify-center">
+      <label class="font-semibold text-gray-200">Sort by:</label>
+      <select class="bg-[#1e4849] text-white px-3 py-1 rounded-md border border-gray-400 resolved-sort">
+        <option>Latest</option><option>Oldest</option>
+      </select>
+      <label class="font-semibold text-gray-200 ml-4">Filter:</label>
+      <select class="bg-[#1e4849] text-white px-3 py-1 rounded-md border border-gray-400 resolved-filter">
+        <option value="all">All</option>
+        <option value="positive">Positive</option>
+        <option value="neutral">Neutral</option>
+        <option value="negative">Negative</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-gray-500 text-left text-gray-200 resolved-table">
+      <thead class="bg-[#2d6163] text-white">
+        <tr>
+          <th class="p-3">User</th>
+          <th class="p-3">Feedback</th>
+          <th class="p-3">Category</th>
+          <th class="p-3">District</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fb in resolved_feedback %}
+        <tr class="border-t border-gray-600" data-category="{{ fb.category }}">
+          <td class="p-3">{{ fb.user }}</td>
+          <td class="p-3">{{ fb.text }}</td>
+          <td class="p-3 {{ 'text-green-400' if fb.category=='positive' else ('text-yellow-300' if fb.category=='neutral' else 'text-red-400') }}">{{ fb.category|capitalize }}</td>
+          <td class="p-3">{{ fb.district }}</td>
+          <td class="p-3 text-green-300">Resolved</td>
+          <td class="p-3">{{ fb.date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+window.addEventListener('load', () => {
+
+  // Pie chart
+  new Chart(document.getElementById("sentimentChart"), {
+    type: "doughnut",
+    data: {
+      labels: ["Positive","Neutral","Negative"],
+      datasets: [{
+        data: [{{ positive }}, {{ neutral }}, {{ negative }}],
+        backgroundColor: ["rgba(34,197,94,0.8)", "rgba(245,158,11,0.8)", "rgba(239,68,68,0.8)"],
+        hoverOffset: 20,
+        borderWidth: 0
+      }]
+    },
+    options: {
+      cutout: '40%',
+      responsive:true,
+      plugins:{
+        legend:{position:'bottom', labels:{color:"#f1f5f9", font:{size:14, weight:"bold"}}},
+        tooltip:{callbacks:{label:function(ctx){const t=ctx.dataset.data.reduce((a,b)=>a+b,0);return `${ctx.label}: ${ctx.raw} (${((ctx.raw/t)*100).toFixed(1)}%)`;}}}
+      }
+    }
+  });
+
+  // Bar chart
+  const ctx = document.getElementById("regionChart").getContext('2d');
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels: {{ districts|tojson }},
+      datasets:[{label:"Complaints", data: {{ district_counts|tojson }}, backgroundColor:'rgba(72,239,128,0.8)', borderRadius:8, maxBarThickness:60}]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:"#f1f5f9", font:{size:14, weight:"bold"}}}, tooltip:{mode:'index', intersect:false}},
+      scales:{
+        x:{ticks:{color:"#f1f5f9", font:{size:14}}, grid:{color:"rgba(255,255,255,0.05)"}, stacked:false},
+        y:{ticks:{color:"#f1f5f9", font:{size:14}}, grid:{color:"rgba(255,255,255,0.05)"}}
+      }
+    }
+  });
+
+  // Filters
+  document.querySelector(".pending-filter").addEventListener("change", e=>{
+    const val = e.target.value;
+    document.querySelectorAll(".pending-table tbody tr").forEach(row=>{row.style.display=(val==="all"||row.dataset.category===val)?"":"none";});
+  });
+  document.querySelector(".resolved-filter").addEventListener("change", e=>{
+    const val = e.target.value;
+    document.querySelectorAll(".resolved-table tbody tr").forEach(row=>{row.style.display=(val==="all"||row.dataset.category===val)?"":"none";});
+  });
+
+  // Mark as resolved
+  $(".resolve-check").on("change", function(){
+    const id = $(this).data("id");
+    $.post("/mark_resolved", {id: id}, function(){ location.reload(); });
+  });
+
+});
+</script>
+
+</body>
+</html>

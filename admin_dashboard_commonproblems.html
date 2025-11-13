@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Common Complaints - ApuniAwaaz Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+<style>
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(rgba(15,40,45,0.85), rgba(15,40,45,0.85)),
+              url("https://img.freepik.com/premium-vector/mountain-forest-scenery-landscape-background_281368-415.jpg") 
+              no-repeat center center/cover;
+  color: #f1f5f9;
+}
+.card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+.card:hover { transform: translateY(-4px); }
+</style>
+</head>
+<body class="p-6">
+
+<!-- Back -->
+<a href="admin_dashboard.html" class="bg-[#1e4849] hover:bg-[#2d6163] text-white px-5 py-2 rounded-lg font-semibold transition">
+  ← Back to Dashboard
+</a>
+
+<h1 class="text-4xl font-extrabold text-center my-8">Common Complaints</h1>
+
+<!-- Filters -->
+<div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+  <div class="flex items-center gap-3">
+    <label class="font-semibold text-gray-200">Filter by District:</label>
+    <select id="districtFilter" class="bg-[#2d6163] text-white px-3 py-1 rounded-md border border-gray-500">
+      <option value="all">All</option>
+      <option>Dehradun</option>
+      <option>Haridwar</option>
+      <option>Nainital</option>
+      <option>Udhamsingh Nagar</option>
+      <option>Pauri</option>
+      <option>Tehri</option>
+      <option>Rudraprayag</option>
+      <option>Chamoli</option>
+      <option>Champawat</option>
+      <option>Almora</option>
+      <option>Bageshwar</option>
+      <option>Pithoragarh</option>
+    </select>
+  </div>
+  <div class="flex items-center gap-3">
+    <label class="font-semibold text-gray-200">Search:</label>
+    <input id="searchBox" type="text" placeholder="Search complaints..." 
+           class="px-3 py-1 rounded-md text-black focus:outline-none"/>
+  </div>
+</div>
+
+<!-- Complaints Table -->
+<div class="card overflow-x-auto">
+  <table class="min-w-full text-left border border-gray-500 text-gray-200">
+    <thead class="bg-[#2d6163] text-white">
+      <tr>
+        <th class="p-3">Complaint</th>
+        <th class="p-3">District</th>
+        <th class="p-3">Status</th>
+        <th class="p-3">Urgent</th>
+        <th class="p-3">Date</th>
+      </tr>
+    </thead>
+    <tbody id="complaintsTable">
+      <tr class="border-t border-gray-600" data-district="Dehradun">
+        <td class="p-3">Road repair pending for 2 months.</td>
+        <td class="p-3">Dehradun</td>
+        <td class="p-3 text-yellow-300">Pending</td>
+        <td class="p-3 text-red-400 font-bold">Yes</td>
+        <td class="p-3">11 Nov 2025</td>
+      </tr>
+      <tr class="border-t border-gray-600" data-district="Nainital">
+        <td class="p-3">Water supply delayed.</td>
+        <td class="p-3">Nainital</td>
+        <td class="p-3 text-green-300">Resolved</td>
+        <td class="p-3 text-gray-300 font-bold">No</td>
+        <td class="p-3">10 Nov 2025</td>
+      </tr>
+      <tr class="border-t border-gray-600" data-district="Haridwar">
+        <td class="p-3">Street lights not working.</td>
+        <td class="p-3">Haridwar</td>
+        <td class="p-3 text-yellow-300">Pending</td>
+        <td class="p-3 text-red-400 font-bold">Yes</td>
+        <td class="p-3">09 Nov 2025</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<footer class="text-center text-gray-300 py-4 text-sm mt-10">
+  © 2025 ApuniAwaaz | Admin Dashboard | Government of Uttarakhand
+</footer>
+
+<script>
+// Filter by district
+document.getElementById("districtFilter").addEventListener("change", function() {
+  const selected = this.value;
+  document.querySelectorAll("#complaintsTable tr").forEach(row => {
+    row.style.display = (selected === "all" || row.dataset.district === selected) ? "" : "none";
+  });
+});
+
+// Search complaints
+document.getElementById("searchBox").addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+  document.querySelectorAll("#complaintsTable tr").forEach(row => {
+    const text = row.children[0].textContent.toLowerCase();
+    row.style.display = text.includes(query) ? "" : "none";
+  });
+});
+</script>
+</body>
+</html>
